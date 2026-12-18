@@ -22,7 +22,11 @@
       --meta-ink: #30362f;
       --control-ink: #62675f;
       --field-bg: #fcfbf7;
-      --header-bg: rgba(245, 243, 237, .94);
+      --header-bg: rgba(245, 243, 237, .78);
+      --ambient-glow: rgba(117, 145, 105, .13);
+      --orb-core: rgba(122, 151, 110, .13);
+      --orb-edge: rgba(82, 106, 85, .24);
+      --glass-shadow: rgba(38, 44, 37, .08);
       --danger: #8b4338;
       --serif: Georgia, "Times New Roman", serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -46,7 +50,11 @@
       --meta-ink: #d6dbd1;
       --control-ink: #b5bdb1;
       --field-bg: #202620;
-      --header-bg: rgba(25, 29, 25, .95);
+      --header-bg: rgba(25, 29, 25, .78);
+      --ambient-glow: rgba(112, 151, 110, .15);
+      --orb-core: rgba(112, 151, 110, .14);
+      --orb-edge: rgba(155, 181, 154, .27);
+      --glass-shadow: rgba(0, 0, 0, .18);
       --danger: #e0a096;
     }
 
@@ -619,6 +627,162 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
+
+    
+    /* Observatory atmosphere: a little depth, without a visual-effects library. */
+    html { scroll-padding-top: 108px; }
+    #quick-access, #discovery, #subjects, #shelf, #references { scroll-margin-top: 108px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      -webkit-backdrop-filter: blur(16px) saturate(1.25);
+      backdrop-filter: blur(16px) saturate(1.25);
+      box-shadow: 0 8px 28px var(--glass-shadow);
+      transition: background .2s ease, box-shadow .2s ease;
+    }
+    .header-nav a {
+      position: relative;
+      padding-block: 5px;
+    }
+    .header-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 1px;
+      background: var(--accent);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform .2s ease;
+    }
+    .header-nav a:hover::after,
+    .header-nav a:focus-visible::after { transform: scaleX(1); }
+
+    .intro {
+      position: relative;
+      isolation: isolate;
+      max-width: 900px;
+    }
+    .intro::before {
+      position: absolute;
+      z-index: -2;
+      top: -42px;
+      left: -118px;
+      width: min(790px, 100vw);
+      height: 390px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 38% 44%, var(--ambient-glow) 0%, transparent 69%);
+      content: "";
+      pointer-events: none;
+      animation: observatory-bloom 32s ease-in-out infinite alternate;
+    }
+    .intro h1 { text-wrap: balance; }
+    .intro-orbit {
+      position: absolute;
+      z-index: -1;
+      top: -36px;
+      right: -245px;
+      width: 320px;
+      aspect-ratio: 1;
+      border: 1px solid var(--orb-edge);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 38% 34%, rgba(183, 199, 157, .16), transparent 21%),
+        radial-gradient(circle at 50% 50%, var(--orb-core) 0%, transparent 68%);
+      box-shadow: inset 0 0 68px var(--ambient-glow), 0 0 54px var(--ambient-glow);
+      opacity: .82;
+      pointer-events: none;
+      animation: observatory-orbit 38s ease-in-out infinite alternate;
+    }
+    .intro-orbit::before {
+      position: absolute;
+      inset: 18% -13%;
+      border: 1px solid var(--orb-edge);
+      border-radius: 50%;
+      content: "";
+      transform: rotate(-29deg) rotateX(64deg);
+    }
+    .intro-orbit::after {
+      position: absolute;
+      top: 21%;
+      right: 18%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 20px var(--accent);
+      content: "";
+      opacity: .7;
+    }
+    @keyframes observatory-bloom {
+      from { transform: translate3d(-1.5%, 0, 0) scale(.96); opacity: .76; }
+      to { transform: translate3d(2.5%, 2%, 0) scale(1.05); opacity: 1; }
+    }
+    @keyframes observatory-orbit {
+      from { transform: translate3d(0, 0, 0) rotate(-4deg); }
+      to { transform: translate3d(-9px, 12px, 0) rotate(4deg); }
+    }
+
+    .button-primary {
+      border-radius: 3px;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .09);
+      transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .button-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(0, 0, 0, .13);
+    }
+    .button-primary:active { transform: translateY(0); }
+    .button-text {
+      transition: border-color .18s ease, color .18s ease, transform .18s ease;
+    }
+    .button-text:hover { transform: translateY(-1px); }
+    .subject-button { transition: color .18s ease, border-color .18s ease, transform .18s ease; }
+    .subject-button:hover { transform: translateY(-1px); }
+
+    .feature.is-arriving .feature-copy,
+    .feature.is-arriving .feature-meta {
+      animation: feature-arrive .58s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .feature.is-arriving .feature-meta { animation-delay: .07s; }
+    @keyframes feature-arrive {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1020px) {
+      .intro-orbit {
+        right: -175px;
+        width: 280px;
+        opacity: .55;
+      }
+    }
+    @media (max-width: 760px) {
+      .site-header {
+        position: relative;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: none;
+      }
+      html { scroll-padding-top: 24px; }
+      #quick-access, #discovery, #subjects, #shelf, #references { scroll-margin-top: 24px; }
+      .intro-orbit { display: none; }
+      .intro::before {
+        top: -30px;
+        left: -80px;
+        width: 115vw;
+        height: 300px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .intro::before, .intro-orbit { animation: none !important; }
+      .feature.is-arriving .feature-copy,
+      .feature.is-arriving .feature-meta { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -648,6 +812,7 @@
       <span class="eyebrow">A quiet place for scientific curiosity</span>
       <h1 id="intro-title">Something worth thinking about.</h1>
       <p>A small, considered selection of ideas from across science. No feed to keep up with, no list to finish. Just one worthwhile place to begin.</p>
+      <span class="intro-orbit" aria-hidden="true"></span>
     </section>
 
     <section class="quick-section" id="quick-access" aria-labelledby="quick-title">
@@ -1494,6 +1659,18 @@
       state.deckSubject = state.activeSubject;
     }
 
+    let discoveryAnimationTimer = 0;
+
+    function animateDiscovery() {
+      const feature = document.querySelector(".feature");
+      if (!feature) return;
+      feature.classList.remove("is-arriving");
+      void feature.offsetWidth;
+      feature.classList.add("is-arriving");
+      window.clearTimeout(discoveryAnimationTimer);
+      discoveryAnimationTimer = window.setTimeout(() => feature.classList.remove("is-arriving"), 760);
+    }
+
     function nextDiscovery() {
       if (state.deckSubject !== state.activeSubject || state.deckIndex >= state.deck.length) buildDeck();
       if (!state.deck.length) return;
@@ -1504,6 +1681,7 @@
       state.history = state.history.slice(-100);
       persist();
       renderDiscovery();
+      animateDiscovery();
       renderRecentlySeen();
     }
 
@@ -1517,6 +1695,7 @@
       buildDeck();
       persist();
       renderDiscovery();
+      animateDiscovery();
       renderRecentlySeen();
       document.getElementById("discovery").scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -2094,6 +2273,7 @@
     const deckIsUsable = state.discoveryCollectionVersion === DISCOVERY_COLLECTION_VERSION && state.deck.length > 0 && state.deckSubject === state.activeSubject && state.deckIndex <= state.deck.length;
     if (currentMatchesFilter && deckIsUsable) {
       renderDiscovery();
+      animateDiscovery();
     } else {
       state.currentId = null;
       buildDeck();
