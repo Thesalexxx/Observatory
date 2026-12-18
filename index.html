@@ -27,6 +27,11 @@
       --orb-core: rgba(122, 151, 110, .13);
       --orb-edge: rgba(82, 106, 85, .24);
       --glass-shadow: rgba(38, 44, 37, .08);
+      --glass-surface: rgba(255, 255, 255, .30);
+      --glass-border: rgba(255, 255, 255, .68);
+      --glass-highlight: rgba(255, 255, 255, .75);
+      --glass-active: rgba(255, 255, 255, .52);
+      --glass-tint: rgba(117, 145, 105, .11);
       --danger: #8b4338;
       --serif: Georgia, "Times New Roman", serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -54,7 +59,12 @@
       --ambient-glow: rgba(112, 151, 110, .15);
       --orb-core: rgba(112, 151, 110, .14);
       --orb-edge: rgba(155, 181, 154, .27);
-      --glass-shadow: rgba(0, 0, 0, .18);
+      --glass-shadow: rgba(0, 0, 0, .22);
+      --glass-surface: rgba(255, 255, 255, .055);
+      --glass-border: rgba(220, 235, 216, .16);
+      --glass-highlight: rgba(255, 255, 255, .15);
+      --glass-active: rgba(155, 181, 154, .13);
+      --glass-tint: rgba(155, 181, 154, .10);
       --danger: #e0a096;
     }
 
@@ -782,6 +792,267 @@
       .intro::before, .intro-orbit { animation: none !important; }
       .feature.is-arriving .feature-copy,
       .feature.is-arriving .feature-meta { animation: none !important; }
+    }
+
+    
+    /* Clear hierarchy: navigation tabs are a control rail; websites are destination tiles. */
+    .header-nav {
+      gap: 3px;
+      padding: 5px;
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      background: linear-gradient(145deg, var(--glass-surface), rgba(255,255,255,.015));
+      -webkit-backdrop-filter: blur(18px) saturate(1.35);
+      backdrop-filter: blur(18px) saturate(1.35);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 18px var(--glass-shadow);
+    }
+    .header-nav a {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 7px 12px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .header-nav a::after { display: none; }
+    .header-nav a:hover {
+      color: var(--ink);
+      background: var(--glass-tint);
+    }
+    .header-nav a[aria-current="location"] {
+      border-color: var(--glass-border);
+      background: linear-gradient(145deg, var(--glass-active), var(--glass-surface));
+      color: var(--ink);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 2px 9px var(--glass-shadow);
+    }
+    .header-nav .shelf-link { color: var(--ink); }
+
+    .quick-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      border-top: 0;
+    }
+    .quick-item {
+      position: relative;
+      min-height: 92px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--glass-surface), rgba(255,255,255,.012));
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 16px var(--glass-shadow);
+      -webkit-backdrop-filter: blur(13px) saturate(1.2);
+      backdrop-filter: blur(13px) saturate(1.2);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .quick-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--orb-edge);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 9px 24px var(--glass-shadow);
+      background: linear-gradient(145deg, var(--glass-active), var(--glass-surface));
+    }
+    .quick-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 90px;
+      padding: 14px;
+      text-decoration: none;
+    }
+    .quick-icon {
+      position: relative;
+      display: grid;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--glass-active), var(--glass-tint));
+      color: var(--accent-dark);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+    }
+    .quick-favicon {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 9px;
+      object-fit: contain;
+      background: var(--paper-deep);
+    }
+    .quick-copy { min-width: 0; flex: 1; }
+    .quick-name {
+      display: block;
+      overflow: hidden;
+      font-size: 17px;
+      line-height: 1.25;
+      text-overflow: ellipsis;
+    }
+    .quick-description {
+      display: block;
+      overflow: hidden;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.35;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .quick-controls {
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      margin: 0;
+      padding: 0 11px 9px;
+    }
+    .quick-list.is-managing .quick-controls { display: flex; }
+    .quick-list.is-managing .quick-item { border-color: var(--orb-edge); }
+    .quick-icon-action {
+      display: inline-grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      border: 1px solid var(--glass-border);
+      border-radius: 50%;
+      padding: 0;
+      background: linear-gradient(145deg, var(--glass-active), var(--glass-surface));
+      color: var(--control-ink);
+      font: 500 14px/1 var(--sans);
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 2px 6px var(--glass-shadow);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: transform .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .quick-icon-action:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      color: var(--ink);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 10px var(--glass-shadow);
+    }
+    .quick-icon-action.is-danger:hover { color: var(--danger); border-color: var(--danger); }
+    .quick-icon-action:disabled { opacity: .3; cursor: default; transform: none; }
+    .quick-empty {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 15px 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    /* A consistent glass finish for actions, filters, and small controls. */
+    .theme-toggle, .button-text, .subject-button,
+    .reference-actions .tiny-action, .remove-button {
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      background: linear-gradient(145deg, var(--glass-active), var(--glass-surface));
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 2px 9px var(--glass-shadow);
+      -webkit-backdrop-filter: blur(14px) saturate(1.25);
+      backdrop-filter: blur(14px) saturate(1.25);
+    }
+    .theme-toggle {
+      padding: 8px 13px;
+      color: var(--ink);
+    }
+    .theme-toggle:hover, .button-text:hover, .subject-button:hover,
+    .reference-actions .tiny-action:hover, .remove-button:hover {
+      border-color: var(--orb-edge);
+      background: linear-gradient(145deg, var(--glass-active), var(--glass-tint));
+      color: var(--ink);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 13px var(--glass-shadow);
+    }
+    .button-text {
+      border-bottom: 1px solid var(--glass-border);
+      padding: 7px 13px;
+      color: var(--ink);
+    }
+    .button-text[aria-pressed="true"] {
+      border-color: var(--orb-edge);
+      background: linear-gradient(145deg, var(--glass-active), var(--glass-tint));
+    }
+    .subject-button {
+      border-bottom: 1px solid var(--glass-border);
+      padding: 6px 12px;
+      color: var(--control-ink);
+    }
+    .subject-button[aria-pressed="true"] {
+      border-color: var(--orb-edge);
+      background: linear-gradient(145deg, var(--glass-active), var(--glass-tint));
+      color: var(--accent-dark);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 3px 11px var(--glass-shadow);
+    }
+    .button-primary {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      background: linear-gradient(145deg, var(--ink), var(--accent-dark));
+      color: var(--paper);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 6px 18px var(--glass-shadow);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .button-primary::after {
+      position: absolute;
+      top: 0;
+      right: 12%;
+      left: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.56), transparent);
+      content: "";
+      pointer-events: none;
+    }
+    .button-primary:hover {
+      border-color: var(--orb-edge);
+      background: linear-gradient(145deg, var(--accent-dark), var(--accent));
+      color: var(--paper);
+    }
+
+    @media (max-width: 1020px) {
+      .quick-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .header-nav { gap: 2px; }
+      .header-nav a { padding-inline: 9px; }
+    }
+    @media (max-width: 760px) {
+      .header-nav {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .header-nav::-webkit-scrollbar { display: none; }
+      .header-nav a { flex: 0 0 auto; padding: 7px 10px; font-size: 11px; }
+      .quick-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .quick-item { min-height: 84px; border-radius: 12px; }
+      .quick-link { min-height: 82px; gap: 9px; padding: 10px; }
+      .quick-icon { flex-basis: 36px; width: 36px; height: 36px; border-radius: 10px; }
+      .quick-name { font-size: 15px; }
+      .quick-description { font-size: 9px; }
+      .quick-controls { padding: 0 9px 8px; }
+    }
+    @media (max-width: 430px) {
+      .quick-list { column-gap: 8px; row-gap: 8px; }
+      .quick-link { gap: 8px; padding: 9px; }
+      .quick-icon { flex-basis: 32px; width: 32px; height: 32px; border-radius: 9px; }
+      .quick-name { font-size: 14px; }
+      .quick-description { font-size: 8px; }
+      .quick-icon-action { width: 28px; height: 28px; }
+      .header-nav a { padding-inline: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .quick-item, .quick-icon-action { transition: none !important; }
     }
   </style>
 </head>
@@ -2003,43 +2274,68 @@
       state.quickAccess.forEach((shortcut, index) => {
         const item = document.createElement("div");
         item.className = "quick-item";
+
         const link = document.createElement("a");
         link.className = "quick-link";
         link.href = shortcut.url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.setAttribute("aria-label", `${shortcut.name}${shortcut.description ? ` — ${shortcut.description}` : ""} (opens in a new tab)`);
+
+        const icon = document.createElement("span");
+        icon.className = "quick-icon";
+        icon.setAttribute("aria-hidden", "true");
+        const monogram = document.createElement("span");
+        monogram.textContent = shortcut.name.trim().charAt(0).toUpperCase() || "•";
+        icon.append(monogram);
+
+        const favicon = document.createElement("img");
+        favicon.className = "quick-favicon";
+        favicon.src = `${new URL(shortcut.url).origin}/favicon.ico`;
+        favicon.alt = "";
+        favicon.loading = "lazy";
+        favicon.decoding = "async";
+        favicon.referrerPolicy = "no-referrer";
+        favicon.addEventListener("error", () => favicon.remove(), { once: true });
+        icon.append(favicon);
+
+        const copy = document.createElement("span");
+        copy.className = "quick-copy";
         const name = document.createElement("span");
         name.className = "quick-name";
         name.textContent = shortcut.name;
         const description = document.createElement("span");
         description.className = "quick-description";
         description.textContent = shortcut.description || new URL(shortcut.url).hostname;
-        link.append(name, description);
+        copy.append(name, description);
+        link.append(icon, copy);
         item.append(link);
 
         if (quickManageMode) {
           const controls = document.createElement("div");
           controls.className = "quick-controls";
-          const up = document.createElement("button");
-          up.type = "button"; up.className = "tiny-action"; up.textContent = "Move up";
+
+          const addAction = (glyph, label, callback, danger = false) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = danger ? "quick-icon-action is-danger" : "quick-icon-action";
+            button.textContent = glyph;
+            button.title = `${label} ${shortcut.name}`;
+            button.setAttribute("aria-label", `${label} ${shortcut.name}`);
+            button.addEventListener("click", callback);
+            return button;
+          };
+
+          const up = addAction("↑", "Move up", () => moveShortcut(index, -1));
           up.disabled = index === 0;
-          up.setAttribute("aria-label", `Move ${shortcut.name} up`);
-          up.addEventListener("click", () => moveShortcut(index, -1));
-          const down = document.createElement("button");
-          down.type = "button"; down.className = "tiny-action"; down.textContent = "Move down";
+          const down = addAction("↓", "Move down", () => moveShortcut(index, 1));
           down.disabled = index === state.quickAccess.length - 1;
-          down.setAttribute("aria-label", `Move ${shortcut.name} down`);
-          down.addEventListener("click", () => moveShortcut(index, 1));
-          const edit = document.createElement("button");
-          edit.type = "button"; edit.className = "tiny-action"; edit.textContent = "Edit";
-          edit.addEventListener("click", () => openQuickForm(shortcut));
-          const remove = document.createElement("button");
-          remove.type = "button"; remove.className = "tiny-action danger"; remove.textContent = "Remove";
-          remove.addEventListener("click", () => {
+          const edit = addAction("✎", "Edit", () => openQuickForm(shortcut));
+          const remove = addAction("×", "Remove", () => {
             state.quickAccess = state.quickAccess.filter(entry => entry.id !== shortcut.id);
-            persist(); renderQuickAccess();
-          });
+            persist();
+            renderQuickAccess();
+          }, true);
           controls.append(up, down, edit, remove);
           item.append(controls);
         }
@@ -2240,6 +2536,41 @@
       else state.references.push(item);
       persist(); closeReferenceForm(); renderReferences();
     });
+
+
+    function initializeNavigationTabs() {
+      const links = Array.from(document.querySelectorAll(".header-nav a[href^='#']"));
+      const targets = links
+        .map(link => ({ link, section: document.getElementById(link.getAttribute("href").slice(1)) }))
+        .filter(entry => entry.section);
+      if (!targets.length) return;
+
+      if (!("IntersectionObserver" in window)) {
+        targets[0].link.setAttribute("aria-current", "location");
+        return;
+      }
+
+      const visibility = new Map();
+      const updateCurrentTab = () => {
+        const candidates = targets
+          .filter(({ section }) => visibility.get(section))
+          .map(entry => ({
+            ...entry,
+            distance: Math.abs(entry.section.getBoundingClientRect().top - window.innerHeight * .28)
+          }))
+          .sort((a, b) => a.distance - b.distance);
+        targets.forEach(({ link }) => link.removeAttribute("aria-current"));
+        if (candidates.length) candidates[0].link.setAttribute("aria-current", "location");
+      };
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => visibility.set(entry.target, entry.isIntersecting));
+        updateCurrentTab();
+      }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+      targets.forEach(({ section }) => observer.observe(section));
+    }
+
+    initializeNavigationTabs();
 
     document.addEventListener("keydown", event => {
       if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
