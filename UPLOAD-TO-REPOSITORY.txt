@@ -1,7 +1,0 @@
-UPLOAD THESE TWO ITEMS TO THE ROOT OF Thesalexxx/Observatory:
-
-1. android/                         (the complete folder)
-2. .github/workflows/build-android.yml
-
-Do not replace index.html or the existing deploy.yml file.
-After committing, GitHub Actions will build a debug APK artifact.
