@@ -594,6 +594,7 @@
     .reference-description { margin: 3px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
     .reference-category { display: inline-block; margin-top: 5px; color: var(--accent); font-size: 9px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
     .reference-actions { display: flex; align-items: center; gap: 13px; }
+    .reference-actions { gap: 6px; }
     .reference-empty { margin: 0; padding: 20px 0; color: var(--muted); font-family: var(--serif); font-size: 17px; font-style: italic; }
 
     @media (max-width: 760px) {
@@ -2470,14 +2471,16 @@
           actions.className = "reference-actions";
           const edit = document.createElement("button");
           edit.type = "button";
-          edit.className = "tiny-action";
-          edit.textContent = "Edit";
+          edit.className = "quick-icon-action";
+          edit.textContent = "✎";
+          edit.title = `Edit ${reference.name}`;
           edit.setAttribute("aria-label", `Edit ${reference.name}`);
           edit.addEventListener("click", () => openReferenceForm(reference));
           const remove = document.createElement("button");
           remove.type = "button";
-          remove.className = "tiny-action danger";
-          remove.textContent = "Remove";
+          remove.className = "quick-icon-action is-danger";
+          remove.textContent = "×";
+          remove.title = `Remove ${reference.name}`;
           remove.setAttribute("aria-label", `Remove ${reference.name}`);
           remove.addEventListener("click", () => {
             state.references = state.references.filter(entry => entry.id !== reference.id);
