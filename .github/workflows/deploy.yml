@@ -24,11 +24,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Reconstruct the single-file website
+      - name: Prepare the single-file website
         run: |
-          base64 --decode index.html.gz.b64 | gzip --decompress > index.html
-          test -s index.html
-          grep -q '<html lang="en" data-theme="dark">' index.html
+          mkdir public-site
+          cp index.html public-site/index.html
+          test -s public-site/index.html
+          grep -q '<html lang="en" data-theme="dark">' public-site/index.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -36,7 +37,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: public-site
 
       - name: Deploy site
         id: deployment
