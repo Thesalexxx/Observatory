@@ -923,7 +923,7 @@
       "Philosophy of Science", "Materials Science", "Complex Systems"
     ];
     const STORAGE_KEY = "the-observatory.v1";
-    const DEFAULT_COLLECTION_VERSION = 2;
+    const DEFAULT_COLLECTION_VERSION = 3;
 
     const QUICK_DEFAULTS = [
       { id: "qa-quanta", name: "Quanta · Physics", url: "https://www.quantamagazine.org/physics/", description: "Latest physics stories and research" },
@@ -951,11 +951,13 @@
       { id: "ref-aps", name: "APS Physics · Recent Articles", url: "https://physics.aps.org/", description: "Short expert-written explanations of notable papers across physics.", category: "Science Publications" },
       { id: "ref-physics-world", name: "Physics World · News", url: "https://physicsworld.com/l/research-updates/", description: "Current physics research, experiments, facilities and technology news.", category: "Science Publications" },
       { id: "ref-nature-reviews", name: "Nature Reviews Physics · Latest", url: "https://www.nature.com/natrevphys/", description: "Latest review articles and analysis across active physics research areas.", category: "Science Publications" },
+      { id: "ref-sciencedaily-physics", name: "ScienceDaily · Physics News", url: "https://www.sciencedaily.com/news/matter_energy/physics/", description: "High-volume reporting on physics research; follow linked papers for primary evidence.", category: "Science Publications" },
       { id: "ref-science-news-physics", name: "Science News · Physics", url: "https://www.sciencenews.org/topic/physics", description: "Physics reporting across quantum science, materials and particle physics.", category: "Science Publications" },
       { id: "ref-science-news-space", name: "Science News · Space", url: "https://www.sciencenews.org/topic/space", description: "Astronomy, planetary science, cosmology and space missions.", category: "Science Publications" },
 
       // PHYSICS — recent-paper lists and directly readable reference material.
       { id: "ref-prl", name: "Physical Review Letters · Recent", url: "https://journals.aps.org/prl/recent", description: "Recent papers in the broad, high-impact physics journal.", category: "Physics" },
+      { id: "ref-nature-physics", name: "Nature Physics · Research Articles", url: "https://www.nature.com/nphys/research-articles", description: "Direct listing of recently published primary research articles in Nature Physics.", category: "Physics" },
       { id: "ref-prx", name: "Physical Review X · Recent", url: "https://journals.aps.org/prx/recent", description: "Recent open-access papers across fundamental and applied physics.", category: "Physics" },
       { id: "ref-prresearch", name: "Physical Review Research · Recent", url: "https://journals.aps.org/prresearch/recent", description: "Recent open-access research across the physical sciences.", category: "Physics" },
       { id: "ref-feynman", name: "The Feynman Lectures on Physics", url: "https://www.feynmanlectures.caltech.edu/", description: "Full online text of the Feynman, Leighton and Sands physics lectures.", category: "Physics" },
@@ -969,6 +971,8 @@
       { id: "ref-siam-news", name: "SIAM News", url: "https://www.siam.org/publications/siam-news", description: "Applied and computational mathematics, research articles and community features.", category: "Mathematics" },
       { id: "ref-mathoverflow", name: "MathOverflow · Newest Questions", url: "https://mathoverflow.net/questions?tab=Newest", description: "Research-level mathematical questions and answers from working mathematicians.", category: "Mathematics" },
       { id: "ref-mathworld", name: "Wolfram MathWorld", url: "https://mathworld.wolfram.com/", description: "A substantial mathematical reference with definitions, identities and examples.", category: "Mathematics" },
+      { id: "ref-science-news-math", name: "Science News · Mathematics", url: "https://www.sciencenews.org/topic/math", description: "Science journalism covering mathematical ideas, discoveries and research developments.", category: "Mathematics" },
+      { id: "ref-mit-math-news", name: "MIT News · Mathematics", url: "https://news.mit.edu/topic/mathematics", description: "MIT research reporting and institutional news tagged under mathematics.", category: "Mathematics" },
 
       // ASTRONOMY — live discovery streams and a useful observing-news page.
       { id: "ref-nasa-science", name: "NASA Science News", url: "https://science.nasa.gov/science-news/", description: "Latest NASA discoveries across astrophysics, planetary science and Earth science.", category: "Astronomy" },
@@ -1007,6 +1011,13 @@
       { id: "ref-sep-qm", name: "SEP · Quantum Mechanics", url: "https://plato.stanford.edu/entries/qm/", description: "A detailed philosophical and conceptual introduction to quantum mechanics.", category: "Philosophy of Science" },
       { id: "ref-sep-spacetime", name: "SEP · Being and Becoming in Modern Physics", url: "https://plato.stanford.edu/entries/spacetime-bebecome/", description: "Philosophical questions about time, spacetime and temporal becoming in physics.", category: "Philosophy of Science" },
       { id: "ref-sep-math", name: "SEP · Philosophy of Mathematics", url: "https://plato.stanford.edu/entries/philosophy-mathematics/", description: "Mathematical truth, existence, proof and the foundations of mathematics.", category: "Philosophy of Science" },
+
+      // RESEARCH & DATABASES — direct recent-submission lists and search interfaces.      // RESEARCH & DATABASES — literature discovery, open-access search and specialist repositories.
+      { id: "ref-google-scholar", name: "Google Scholar", url: "https://scholar.google.com/", description: "Broad scholarly search with citation tracking; verify records and versions against publishers.", category: "Research & Databases" },
+      { id: "ref-semantic-scholar", name: "Semantic Scholar", url: "https://www.semanticscholar.org/", description: "AI-assisted paper discovery, citation links and related-work exploration.", category: "Research & Databases" },
+      { id: "ref-core", name: "CORE · Open-Access Research", url: "https://core.ac.uk/", description: "Search and discover open-access papers aggregated from repositories and journals.", category: "Research & Databases" },
+      { id: "ref-inspire-hep", name: "INSPIRE-HEP · Literature", url: "https://inspirehep.net/literature", description: "Specialist high-energy physics literature, citations, authors and preprints.", category: "Research & Databases" },
+      { id: "ref-cern-cds", name: "CERN Document Server", url: "https://cds.cern.ch/", description: "CERN papers, preprints, theses, reports, proceedings, lectures and institutional records.", category: "Research & Databases" },
 
       // RESEARCH & DATABASES — direct recent-submission lists and search interfaces.
       { id: "ref-arxiv-optics", name: "arXiv · Optics", url: "https://arxiv.org/list/physics.optics/recent", description: "Recent preprints in optics, photonics and electromagnetic waves.", category: "Research & Databases" },
@@ -1083,6 +1094,78 @@
       "ref-pubmed": "https://pubmed.ncbi.nlm.nih.gov/",
       "ref-crossref": "https://www.crossref.org/",
       "ref-scipy": "https://docs.scipy.org/doc/scipy/"
+    };
+
+
+    // Version 2 seed URL snapshots: preserve deliberate user edits during the v2 → v3 migration.
+    const VERSION_2_QUICK_DEFAULT_URLS = {
+      "qa-quanta": "https://www.quantamagazine.org/physics/",
+      "qa-aps": "https://physics.aps.org/",
+      "qa-nature-reviews": "https://www.nature.com/natrevphys/",
+      "qa-arxiv": "https://arxiv.org/list/physics.optics/recent",
+      "qa-tao": "https://terrytao.wordpress.com/",
+      "qa-siam": "https://www.siam.org/publications/siam-news",
+      "qa-opn": "https://www.optica-opn.org/home/news/",
+      "qa-nasa": "https://science.nasa.gov/science-news/"
+    };
+    const VERSION_2_REFERENCE_DEFAULT_URLS = {
+      "ref-quanta-physics": "https://www.quantamagazine.org/physics/",
+      "ref-quanta-math": "https://www.quantamagazine.org/tag/mathematics/",
+      "ref-quanta-biology": "https://www.quantamagazine.org/biology/",
+      "ref-quanta-cs": "https://www.quantamagazine.org/computer-science/",
+      "ref-aps": "https://physics.aps.org/",
+      "ref-physics-world": "https://physicsworld.com/l/research-updates/",
+      "ref-nature-reviews": "https://www.nature.com/natrevphys/",
+      "ref-science-news-physics": "https://www.sciencenews.org/topic/physics",
+      "ref-science-news-space": "https://www.sciencenews.org/topic/space",
+      "ref-prl": "https://journals.aps.org/prl/recent",
+      "ref-prx": "https://journals.aps.org/prx/recent",
+      "ref-prresearch": "https://journals.aps.org/prresearch/recent",
+      "ref-feynman": "https://www.feynmanlectures.caltech.edu/",
+      "ref-hyperphysics": "https://hyperphysics.gsu.edu/hbase/hph.html",
+      "ref-libretexts-physics": "https://phys.libretexts.org/Bookshelves",
+      "ref-aop": "https://opg.optica.org/aop/home.cfm",
+      "ref-opn-news": "https://www.optica-opn.org/home/news/",
+      "ref-tao": "https://terrytao.wordpress.com/",
+      "ref-siam-news": "https://www.siam.org/publications/siam-news",
+      "ref-mathoverflow": "https://mathoverflow.net/questions?tab=Newest",
+      "ref-mathworld": "https://mathworld.wolfram.com/",
+      "ref-nasa-science": "https://science.nasa.gov/science-news/",
+      "ref-apod": "https://science.nasa.gov/apod/",
+      "ref-apod-archive": "https://science.nasa.gov/apod/archive/",
+      "ref-sky-telescope": "https://skyandtelescope.org/astronomy-news/",
+      "ref-ads": "https://ui.adsabs.harvard.edu/",
+      "ref-science-news-earth": "https://www.sciencenews.org/topic/earth",
+      "ref-science-news-climate": "https://www.sciencenews.org/topic/climate",
+      "ref-elife": "https://elifesciences.org/articles/research-article",
+      "ref-science-news-life": "https://www.sciencenews.org/topic/life",
+      "ref-biointeractive": "https://www.biointeractive.org/",
+      "ref-chemistry-world": "https://www.chemistryworld.com/news/",
+      "ref-acs-central-science": "https://pubs.acs.org/acscii/latest-articles",
+      "ref-pubchem": "https://pubchem.ncbi.nlm.nih.gov/",
+      "ref-ieee-computing": "https://spectrum.ieee.org/topic/computing/",
+      "ref-science-news-computing": "https://www.sciencenews.org/topic/computing",
+      "ref-arxiv-cslg": "https://arxiv.org/list/cs.LG/recent",
+      "ref-aps-observer": "https://www.psychologicalscience.org/observer",
+      "ref-nature-neuroscience": "https://www.nature.com/subjects/neuroscience",
+      "ref-arxiv-neurons-cognition": "https://arxiv.org/list/q-bio.NC/recent",
+      "ref-science-news-psychology": "https://www.sciencenews.org/topic/psychology",
+      "ref-sep-quantum-issues": "https://plato.stanford.edu/entries/qt-issues/",
+      "ref-sep-qm": "https://plato.stanford.edu/entries/qm/",
+      "ref-sep-spacetime": "https://plato.stanford.edu/entries/spacetime-bebecome/",
+      "ref-sep-math": "https://plato.stanford.edu/entries/philosophy-mathematics/",
+      "ref-arxiv-optics": "https://arxiv.org/list/physics.optics/recent",
+      "ref-arxiv-quantph": "https://arxiv.org/list/quant-ph/recent",
+      "ref-arxiv-mathph": "https://arxiv.org/list/math-ph/recent",
+      "ref-arxiv-materials": "https://arxiv.org/list/cond-mat.mtrl-sci/recent",
+      "ref-arxiv-computational-physics": "https://arxiv.org/list/physics.comp-ph/recent",
+      "ref-arxiv-signal-processing": "https://arxiv.org/list/eess.SP/recent",
+      "ref-pubmed": "https://pubmed.ncbi.nlm.nih.gov/",
+      "ref-crossref": "https://search.crossref.org/",
+      "ref-mit-physics": "https://ocw.mit.edu/search/?q=Physics&type=course",
+      "ref-scipy": "https://docs.scipy.org/doc/scipy/",
+      "ref-nist-constants": "https://physics.nist.gov/cuu/Constants/index.html",
+      "ref-zotero-guide": "https://www.zotero.org/support/quick_start_guide"
     };
 
     function refreshSeededItems(existing, defaults, prefix, normalize, previousUrls = {}) {
@@ -1168,12 +1251,15 @@
         state.deck = Array.isArray(parsed.deck) ? parsed.deck.filter(id => articleById.has(id)) : [];
         state.deckSubject = SUBJECTS.includes(parsed.deckSubject) ? parsed.deckSubject : "All subjects";
         state.deckIndex = Number.isInteger(parsed.deckIndex) && parsed.deckIndex >= 0 ? parsed.deckIndex : 0;
-        const needsCollectionMigration = Number(parsed.defaultCollectionVersion || 1) < DEFAULT_COLLECTION_VERSION;
+        const storedCollectionVersion = Number(parsed.defaultCollectionVersion || 1);
+        const needsCollectionMigration = storedCollectionVersion < DEFAULT_COLLECTION_VERSION;
+        const previousQuickUrls = storedCollectionVersion >= 2 ? VERSION_2_QUICK_DEFAULT_URLS : PREVIOUS_QUICK_DEFAULT_URLS;
+        const previousReferenceUrls = storedCollectionVersion >= 2 ? VERSION_2_REFERENCE_DEFAULT_URLS : PREVIOUS_REFERENCE_DEFAULT_URLS;
         state.quickAccess = needsCollectionMigration
-          ? refreshSeededItems(parsed.quickAccess, QUICK_DEFAULTS, "qa-", normalizeQuickItem, PREVIOUS_QUICK_DEFAULT_URLS)
+          ? refreshSeededItems(parsed.quickAccess, QUICK_DEFAULTS, "qa-", normalizeQuickItem, previousQuickUrls)
           : (Array.isArray(parsed.quickAccess) ? parsed.quickAccess.map(normalizeQuickItem).filter(Boolean) : QUICK_DEFAULTS.map(item => ({ ...item })));
         state.references = needsCollectionMigration
-          ? refreshSeededItems(parsed.references, DEFAULT_REFERENCES, "ref-", normalizeReference, PREVIOUS_REFERENCE_DEFAULT_URLS)
+          ? refreshSeededItems(parsed.references, DEFAULT_REFERENCES, "ref-", normalizeReference, previousReferenceUrls)
           : (Array.isArray(parsed.references) ? parsed.references.map(normalizeReference).filter(Boolean) : DEFAULT_REFERENCES.map(item => ({ ...item })));
         state.defaultCollectionVersion = DEFAULT_COLLECTION_VERSION;
         // Older Observatory versions always stored an initial light preference.
