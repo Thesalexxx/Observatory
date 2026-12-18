@@ -24,6 +24,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
+      - name: Reconstruct the single-file website
+        run: |
+          base64 --decode index.html.gz.b64 | gzip --decompress > index.html
+          test -s index.html
+          grep -q '<html lang="en" data-theme="dark">' index.html
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
