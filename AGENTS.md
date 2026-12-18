@@ -58,6 +58,9 @@ For resources and discoveries:
 - Preserve the distinction between discovery, research literature, reference tools, and journalism.
 - Empty states should be helpful and human, not generic.
 - Do not add features merely because other dashboards have them. Every feature must solve a real reader problem.
+- A “Rabbit Hole” is an editorial path, not an algorithmic recommendation feed. Add one only when there are genuine, useful connections; label primary research, explainers, and related discoveries honestly.
+- “Take a detour” should move to a meaningfully different subject, not simply reshuffle the same field.
+- Keep “Recently encountered” and keyboard shortcuts quiet and discoverable. Current shortcuts are N (next), D (detour), S (save), and / (reference search); shortcuts must never intercept typing in form fields.
 
 ## 5. Visual direction
 
@@ -77,7 +80,7 @@ For resources and discoveries:
 - The website is intentionally a small, single-file HTML/CSS/vanilla-JavaScript app.
 - Do not introduce a framework, bundler, dependency, backend, database, account system, or API requirement without a clear user-approved reason.
 - Keep the site fast, static, inexpensive to host, and easy to maintain.
-- Keep user data local. The current app uses browser storage; do not silently change its storage model or imply that data syncs between devices.
+- Keep user data local. The current app uses browser storage; do not silently change its storage model or imply that data syncs between devices. The copy/paste backup is a manual transfer path, not synchronization.
 - Preserve existing features unless a change is explicitly intended: discovery, subject selection, Reading Shelf, Quick Access, Reference Library, and theme preference.
 
 ### State and migrations
@@ -87,6 +90,9 @@ For resources and discoveries:
 - A migration must preserve user-created entries, user-customized links, saved reading items, history, and explicit theme preference.
 - A user's removed default entry should not reappear on every page load. New defaults should be added only through a deliberate versioned migration.
 - Test migration from the previous collection version, including at least one custom item and a customized built-in URL.
+- `DISCOVERY_COLLECTION_VERSION` controls the saved discovery deck. Bump it when the curated discovery set changes so old decks are rebuilt once; preserve saved items and history for IDs that still exist.
+- `referenceExpandedCategories` stores the user's open Reference Library groups. Keep it separate from the seeded reference list so category display preferences survive resource edits.
+- The “Transfer data” feature exports a versioned `the-observatory-backup` JSON payload and restores it from pasted text. Keep the payload format stable; make a deliberate format-version change if its structure changes. Import replaces the current local state only after confirmation.
 
 ### Android wrapper
 
