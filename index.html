@@ -30,6 +30,7 @@
     }
 
     html { color-scheme: dark; }
+    html[data-theme="light"] { color-scheme: light; }
     html[data-theme="dark"] {
       color-scheme: dark;
       --paper: #191d19;
@@ -384,6 +385,8 @@
       .feature-meta { grid-template-columns: 1fr 1fr; }
       .footer-inner { display: block; }
       .footer-mark { display: block; margin-top: 13px; }
+      .reference-heading-actions { flex-wrap: wrap; justify-content: flex-start; }
+      .backup-actions { align-items: flex-start; flex-direction: column; }
     }
 
     .header-controls { display: flex; align-items: center; gap: 20px; }
@@ -505,6 +508,52 @@
     }
     .library-tools input, .library-tools select { margin-top: 0; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    .discovery-heading h2 { margin: 0; }
+    .keyboard-hint { display: inline-block; margin-left: 12px; color: var(--muted); font-size: 9px; letter-spacing: .03em; text-transform: none; }
+    .rabbit-hole-panel { margin: 0 0 28px; padding: 21px 0 23px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .rabbit-hole-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 9px 18px; }
+    .rabbit-hole-heading h3 { margin: 0; font: 400 22px/1.3 var(--serif); }
+    .rabbit-hole-question { max-width: 760px; margin: 12px 0 14px; color: var(--feature-muted); font: italic 16px/1.5 var(--serif); }
+    .rabbit-hole-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px 25px; margin: 17px 0 0; padding: 0; list-style: none; }
+    .rabbit-hole-item { min-width: 0; }
+    .rabbit-hole-label { display: block; margin-bottom: 5px; color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .rabbit-hole-link { display: inline; border: 0; border-bottom: 1px solid var(--rule); padding: 0 0 2px; background: transparent; color: var(--ink); font: 400 17px/1.3 var(--serif); text-align: left; text-decoration: none; cursor: pointer; }
+    .rabbit-hole-link:hover { color: var(--accent-dark); border-color: var(--accent); }
+    .rabbit-hole-detail { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .recently-seen { margin: 25px 0 0; border-bottom: 1px solid var(--rule); }
+    .recently-seen summary { padding: 12px 0; color: var(--muted); font-size: 11px; letter-spacing: .04em; cursor: pointer; list-style: none; }
+    .recently-seen summary::-webkit-details-marker { display: none; }
+    .recently-seen summary::after { content: "+"; float: right; color: var(--accent); font-size: 15px; }
+    .recently-seen[open] summary::after { content: "−"; }
+    .recently-seen-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 24px; padding: 0 0 16px; }
+    .recently-seen-item { display: block; border: 0; padding: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+    .recently-seen-item:hover { color: var(--accent-dark); }
+    .recently-seen-item strong { display: block; font: 400 16px/1.35 var(--serif); }
+    .recently-seen-item small { color: var(--muted); font-size: 10px; }
+    .reference-heading-actions { display: flex; align-items: center; gap: 18px; flex: 0 0 auto; }
+    .reference-groups { border-top: 1px solid var(--ink); }
+    .reference-group { border-bottom: 1px solid var(--rule); }
+    .reference-group-summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; cursor: pointer; list-style: none; }
+    .reference-group-summary::-webkit-details-marker { display: none; }
+    .reference-group-name { color: var(--ink); font: 400 21px/1.3 var(--serif); }
+    .reference-group-count { margin-left: auto; color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .reference-group-summary::after { content: "+"; color: var(--accent); font-size: 16px; line-height: 1; }
+    .reference-group[open] .reference-group-summary::after { content: "−"; }
+    .reference-group-items { padding: 0 0 5px; }
+    .reference-group-items .reference-item:first-child { border-top: 1px solid var(--rule); }
+    .backup-dialog { width: min(660px, calc(100% - 28px)); max-width: 660px; max-height: min(88vh, 760px); border: 1px solid var(--rule); padding: 0; background: var(--paper); color: var(--ink); }
+    .backup-dialog::backdrop { background: rgba(8, 12, 9, .68); }
+    .backup-dialog-inner { padding: clamp(20px, 4vw, 34px); }
+    .backup-dialog h2 { margin: 8px 0 10px; font: 400 clamp(27px, 4vw, 36px)/1.1 var(--serif); letter-spacing: -.03em; }
+    .backup-intro { margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .backup-label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .backup-dialog textarea { display: block; width: 100%; resize: vertical; border: 1px solid var(--rule); border-radius: 0; padding: 12px; background: var(--field-bg); color: var(--ink); font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .backup-message { min-height: 18px; margin: 8px 0 12px; color: var(--muted); font-size: 11px; }
+    .backup-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; }
+    .backup-actions .button-primary { min-height: 39px; cursor: pointer; }
+    .backup-actions .button-text { font-size: 11px; }
+
     .reference-list { border-top: 1px solid var(--ink); }
     .reference-item {
       display: grid;
@@ -542,6 +591,10 @@
       .library-tools { grid-template-columns: 1fr 1fr; }
       .library-tools .search-label { grid-column: 1 / -1; }
       .references-section { padding-top: 43px; }
+      .references-heading { align-items: flex-start; flex-wrap: wrap; }
+      .rabbit-hole-list { grid-template-columns: 1fr; gap: 14px; }
+      .keyboard-hint { display: none; }
+      .reference-heading-actions { gap: 12px; }
     }
     @media (max-width: 430px) {
       .header-controls { align-items: flex-start; }
@@ -557,6 +610,9 @@
       .library-tools { grid-template-columns: 1fr; gap: 10px; }
       .library-tools .search-label { grid-column: auto; }
       .reference-item { grid-template-columns: 1fr; gap: 8px; }
+      .reference-group-summary { gap: 8px; }
+      .reference-group-name { font-size: 19px; }
+      .recently-seen-list { grid-template-columns: 1fr; }
       .reference-actions { justify-content: flex-start; }
     }
 
@@ -623,8 +679,8 @@
 
     <section id="discovery" aria-labelledby="discovery-title">
       <div class="discovery-heading">
-        <span class="section-label">One good thing to read</span>
-        <span class="right-note">A small window into a larger world</span>
+        <h2 class="section-label" id="discovery-title">One good thing to read</h2>
+        <span class="right-note">A small window into a larger world <span class="keyboard-hint">N next · D detour · S save · / search</span></span>
       </div>
       <article class="feature" aria-live="polite" aria-atomic="true">
         <div class="feature-copy">
@@ -633,8 +689,10 @@
           <p class="feature-intro" id="feature-intro">A considered reading recommendation will appear here.</p>
           <div class="feature-actions">
             <a class="button-primary" id="read-link" href="https://www.quantamagazine.org/" target="_blank" rel="noopener noreferrer">Read the article <span aria-hidden="true">&nbsp;↗</span></a>
-            <button class="button-text" id="another-button" type="button">Another discovery <span aria-hidden="true">↗</span></button>
-            <button class="button-text" id="save-button" type="button" aria-pressed="false">Save to shelf</button>
+            <button class="button-text" id="another-button" type="button" aria-keyshortcuts="N">Another discovery <span aria-hidden="true">↗</span></button>
+            <button class="button-text" id="detour-button" type="button" aria-keyshortcuts="D">Take a detour <span aria-hidden="true">↗</span></button>
+            <button class="button-text" id="rabbit-hole-toggle" type="button" aria-expanded="false" hidden>Explore further <span aria-hidden="true">↗</span></button>
+            <button class="button-text" id="save-button" type="button" aria-pressed="false" aria-keyshortcuts="S">Save to shelf</button>
           </div>
         </div>
         <aside class="feature-meta" aria-label="Reading details">
@@ -657,7 +715,20 @@
           </div>
         </aside>
       </article>
+      <aside class="rabbit-hole-panel" id="rabbit-hole-panel" hidden aria-labelledby="rabbit-hole-title">
+        <div class="rabbit-hole-heading">
+          <span class="section-label">Follow the curiosity</span>
+          <h3 id="rabbit-hole-title">A rabbit hole, carefully selected.</h3>
+        </div>
+        <p class="rabbit-hole-question" id="rabbit-hole-question" hidden></p>
+        <ol class="rabbit-hole-list" id="rabbit-hole-list"></ol>
+      </aside>
     </section>
+
+    <details class="recently-seen" id="recently-seen" hidden>
+      <summary>Recently encountered <span id="recently-seen-count"></span></summary>
+      <div class="recently-seen-list" id="recently-seen-list"></div>
+    </details>
 
     <section class="subjects-section" id="subjects" aria-labelledby="subjects-title">
       <div class="section-heading">
@@ -684,7 +755,10 @@
           <h2 id="references-title">Reference library</h2>
           <p>Useful places to look things up, follow a field, or find research.</p>
         </div>
-        <button class="button-text" id="reference-add-button" type="button">Add reference</button>
+        <div class="reference-heading-actions">
+          <button class="button-text" id="backup-open-button" type="button">Transfer data</button>
+          <button class="button-text" id="reference-add-button" type="button">Add reference</button>
+        </div>
       </div>
       <form class="inline-editor" id="reference-form" hidden>
         <h3 id="reference-form-title">Add a reference</h3>
@@ -738,6 +812,21 @@
       <div class="reference-list" id="reference-list" aria-live="polite"></div>
     </section>
 
+    <dialog class="backup-dialog" id="backup-dialog" aria-labelledby="backup-title">
+      <div class="backup-dialog-inner">
+        <span class="section-label">Local-first, portable by design</span>
+        <h2 id="backup-title">Take your Observatory with you.</h2>
+        <p class="backup-intro">Copy a snapshot of your shelf, shortcuts, references, and preferences. Paste it somewhere safe, then paste it here on another browser or device. Nothing is uploaded.</p>
+        <label class="backup-label" for="backup-text">Backup text</label>
+        <textarea id="backup-text" rows="9" spellcheck="false" autocomplete="off" placeholder="Your backup appears here. To restore, paste a backup into this box."></textarea>
+        <p class="backup-message" id="backup-message" role="status" aria-live="polite">Your data stays on this device until you copy it.</p>
+        <div class="backup-actions">
+          <button class="button-primary" id="backup-copy-button" type="button">Copy current data</button>
+          <button class="button-text" id="backup-import-button" type="button">Restore from pasted backup</button>
+          <button class="button-text" id="backup-close-button" type="button">Close</button>
+        </div>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">
@@ -760,7 +849,13 @@
         intro: "Anti-de Sitter space and conformal field theory look like different mathematical descriptions of reality: one includes gravity in a higher-dimensional bulk, the other lives on its boundary. The AdS/CFT correspondence links them. This piece explores what that remarkable equivalence does—and does not—tell us about our universe.",
         subject: "Physics", subfield: "Quantum gravity · AdS/CFT", minutes: 14, level: "Advanced",
         publication: "Quanta Magazine", date: "2026-09-25", dateLabel: "25 Sep 2026",
-        url: "https://www.quantamagazine.org/gravity-seems-holographic-what-does-that-mean-for-reality-20260925/"
+        url: "https://www.quantamagazine.org/gravity-seems-holographic-what-does-that-mean-for-reality-20260925/",
+        prompt: "What does it mean for two theories to be mathematically equivalent while describing reality in very different ways?",
+        rabbitHole: [
+          { kind: "link", label: "Follow the research", title: "Recent high-energy theory preprints", detail: "A live route into the technical literature behind holography and quantum gravity.", url: "https://arxiv.org/list/hep-th/recent" },
+          { kind: "link", label: "A specialist index", title: "INSPIRE-HEP literature", detail: "Search papers, authors, citations, and related work in high-energy physics.", url: "https://inspirehep.net/literature" },
+          { kind: "discovery", label: "A neighbouring idea", title: "Time’s arrow and quantum entanglement", detail: "Another place where entanglement changes how we think about physical structure.", id: "time-arrow" }
+        ]
       },
       {
         id: "nature-rhyme",
@@ -776,7 +871,13 @@
         intro: "Most microscopic laws of physics do not strongly distinguish the past from the future, yet everyday life plainly does: coffee cools, memories accumulate, and broken objects do not reassemble. This article examines a proposal connecting that asymmetry to quantum entanglement, opening a path through entropy and the physics of time.",
         subject: "Physics", subfield: "Quantum information · Thermodynamics", minutes: 10, level: "Intermediate",
         publication: "Quanta Magazine", date: "2014-04-16", dateLabel: "16 Apr 2014",
-        url: "https://www.quantamagazine.org/quantum-entanglement-drives-the-arrow-of-time-scientists-say-20140416/"
+        url: "https://www.quantamagazine.org/quantum-entanglement-drives-the-arrow-of-time-scientists-say-20140416/",
+        prompt: "If microscopic laws are mostly time-symmetric, where should we look for the direction of time?",
+        rabbitHole: [
+          { kind: "link", label: "Explore the literature", title: "Recent quantum-physics preprints", detail: "Current research touching entanglement, quantum information, and foundations.", url: "https://arxiv.org/list/quant-ph/recent" },
+          { kind: "link", label: "A statistical-mechanics angle", title: "Recent statistical physics preprints", detail: "A route into coarse-graining, irreversibility, and emergent behaviour.", url: "https://arxiv.org/list/cond-mat.stat-mech/recent" },
+          { kind: "discovery", label: "A deeper detour", title: "Gravity and the holographic idea", detail: "Explore a different way entanglement appears in fundamental physics.", id: "gravity-holographic" }
+        ]
       },
       {
         id: "silicon-photonics-roadmap",
@@ -784,7 +885,13 @@
         intro: "Silicon photonics has moved from a promising laboratory idea to a manufacturing platform for optical links inside data centers. This perspective asks what must change for photonic chips to scale further, tracing bottlenecks in devices, circuits, packaging and fabrication—and why the same technology may reach sensing, signal processing and computing.",
         subject: "Optics & Photonics", subfield: "Integrated photonics · Silicon photonics", minutes: 20, level: "Advanced",
         publication: "Nature Communications", date: "2024-01-25", dateLabel: "25 Jan 2024 · Open access",
-        url: "https://www.nature.com/articles/s41467-024-44750-0"
+        url: "https://www.nature.com/articles/s41467-024-44750-0",
+        prompt: "Which parts of a photonic system must improve together before a promising chip becomes a useful platform?",
+        rabbitHole: [
+          { kind: "discovery", label: "A current device result", title: "448-Gbps-class germanium photodetectors", detail: "A wafer-scale example of device performance meeting manufacturing constraints.", id: "germanium-photodetectors" },
+          { kind: "discovery", label: "A different material stack", title: "Wafer-scale III–V-on-silicon nitride photonics", detail: "How heterogeneous integration combines complementary material properties.", id: "wafer-scale-quantum-photonics" },
+          { kind: "link", label: "Keep browsing", title: "Integrated optics research at Nature", detail: "Recent papers across integrated optics and photonic devices.", url: "https://www.nature.com/subjects/integrated-optics/nature" }
+        ]
       },
       {
         id: "prime-counting",
@@ -913,7 +1020,69 @@
         intro: "How can countless small interactions produce a coherent large-scale pattern—a vortex, a flock, or even organized brain activity? The study of emergence seeks principles that connect microscopic rules to macroscopic behaviour. This article explores a mathematical framework for one of science's most persistent cross-disciplinary puzzles.",
         subject: "Complex Systems", subfield: "Emergence · Statistical physics", minutes: 13, level: "Intermediate",
         publication: "Quanta Magazine", date: "2024-06-10", dateLabel: "10 Jun 2024",
-        url: "https://www.quantamagazine.org/the-new-math-of-how-large-scale-order-emerges-20240610/"
+        url: "https://www.quantamagazine.org/the-new-math-of-how-large-scale-order-emerges-20240610/",
+        prompt: "What information about the whole system is missing when we look only at its individual parts?",
+        rabbitHole: [
+          { kind: "discovery", label: "A physical example", title: "Unusual quantum turbulence", detail: "Vortex dynamics show how microscopic physics can produce universal large-scale behaviour.", id: "quantum-turbulence" },
+          { kind: "discovery", label: "A biological example", title: "Mathematics shows how to ensure evolution", detail: "Population structure and graph theory connect local interactions to collective outcomes.", id: "math-of-evolution" },
+          { kind: "link", label: "A research route", title: "Recent mathematical-physics preprints", detail: "Explore current work at the boundary of mathematical structure and physical systems.", url: "https://arxiv.org/list/math-ph/recent" }
+        ]
+      },
+      {
+        id: "quantum-turbulence",
+        title: "Images Capture Unusual Quantum Turbulence",
+        intro: "In an ultracold atomic gas, researchers directly imaged a tangle of vortex lines as a quantum fluid relaxed. The measured decay matched a prediction for Vinen, or “ultraquantum,” turbulence—large-scale behaviour that resembles superfluid helium despite very different microscopic conditions.",
+        subject: "Physics", subfield: "Quantum fluids · Nonequilibrium dynamics", minutes: 9, level: "Intermediate",
+        publication: "APS Physics", date: "2026-11-05", dateLabel: "5 Nov 2026 · Research synopsis",
+        url: "https://physics.aps.org/articles/v19/s137",
+        prompt: "How can two fluids with different microscopic interactions display the same large-scale decay law?",
+        rabbitHole: [
+          { kind: "link", label: "The primary paper", title: "Observation of Vinen Turbulence", detail: "The Physical Review Letters paper behind the experimental result.", url: "https://journals.aps.org/prl/abstract/10.1103/lywd-gjg9" },
+          { kind: "link", label: "Read the preprint", title: "The authors’ arXiv version", detail: "The paper’s preprint, with the full experimental account.", url: "https://arxiv.org/abs/2604.28191" },
+          { kind: "discovery", label: "Unexpected connection", title: "How large-scale order emerges", detail: "A broader look at how microscopic rules create macroscopic patterns.", id: "emergence-order" }
+        ]
+      },
+      {
+        id: "fair-division-counterexample",
+        title: "With a Counterexample, Mathematicians Show That It’s an Unfair World",
+        intro: "Fair division sounds like a social problem, but it quickly becomes mathematics: how should goods be divided so that nobody envies another person’s share? Researchers have found a counterexample to a widely studied fairness benchmark, showing that some intuitive guarantees cannot always be achieved.",
+        subject: "Mathematics", subfield: "Combinatorics · Fair division", minutes: 11, level: "Intermediate",
+        publication: "Quanta Magazine", date: "2026-12-02", dateLabel: "2 Dec 2026",
+        url: "https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/",
+        prompt: "When several reasonable definitions of fairness compete, which one should mathematics try to guarantee?",
+        rabbitHole: [
+          { kind: "link", label: "The mathematical story", title: "Quanta’s mathematics collection", detail: "Follow nearby ideas in combinatorics, algorithms, and mathematical structure.", url: "https://www.quantamagazine.org/tag/mathematics/" },
+          { kind: "link", label: "Research-level discussion", title: "MathOverflow · Newest questions", detail: "See how working mathematicians frame and discuss open problems.", url: "https://mathoverflow.net/questions?tab=Newest" },
+          { kind: "discovery", label: "An unexpected neighbour", title: "For algorithms, memory can outweigh time", detail: "A different example of how formal constraints shape what is possible.", id: "memory-time-complexity" }
+        ]
+      },
+      {
+        id: "germanium-photodetectors",
+        title: "Mass-manufacturable 448-Gbps-class monolithic germanium photodetectors",
+        intro: "A foundry-compatible germanium-on-silicon detector platform reports 448-Gbps-class operation, with measurements reaching 520 Gbps per wavelength using higher-order modulation. The work focuses on a difficult engineering balance: speed, responsivity, power handling, and wafer-scale manufacturability in one silicon-photonics process.",
+        subject: "Optics & Photonics", subfield: "Integrated photonics · Germanium detectors", minutes: 18, level: "Advanced",
+        publication: "Nature", date: "2026-12-16", dateLabel: "16 Dec 2026 · Open access",
+        url: "https://www.nature.com/articles/s41586-026-11314-9",
+        prompt: "At extreme data rates, which trade-off becomes the real bottleneck: optical absorption, carrier transit time, capacitance, or packaging?",
+        rabbitHole: [
+          { kind: "link", label: "A different material strategy", title: "Wafer-scale III–V-on-silicon nitride photonics", detail: "A heterogeneous platform combining gain and nonlinear materials with low-loss SiN circuits.", url: "https://www.nature.com/articles/s41586-026-11355-0" },
+          { kind: "discovery", label: "The wider roadmap", title: "Roadmapping the next generation of silicon photonics", detail: "Step back from one device and look at the platform-level challenges.", id: "silicon-photonics-roadmap" },
+          { kind: "link", label: "Keep exploring", title: "Integrated optics research at Nature", detail: "A direct subject page collecting integrated-optics papers.", url: "https://www.nature.com/subjects/integrated-optics/nature" }
+        ]
+      },
+      {
+        id: "wafer-scale-quantum-photonics",
+        title: "A wafer-scale III–V-on-silicon nitride quantum photonic platform",
+        intro: "A research team demonstrates a wafer-scale route for combining III–V materials—which can provide gain and strong nonlinear effects—with low-loss silicon nitride circuits. The result addresses a central challenge in integrated quantum photonics: combining different material strengths without making the manufacturing process prohibitively difficult.",
+        subject: "Optics & Photonics", subfield: "Quantum photonics · Heterogeneous integration", minutes: 17, level: "Advanced",
+        publication: "Nature", date: "2026-12-02", dateLabel: "2 Dec 2026 · Open access",
+        url: "https://www.nature.com/articles/s41586-026-11355-0",
+        prompt: "Why might the best photonic chip be made from several carefully integrated materials rather than one perfect material?",
+        rabbitHole: [
+          { kind: "discovery", label: "Another route to integration", title: "Monolithic germanium photodetectors", detail: "A contrasting silicon-photonics strategy built around foundry-compatible devices.", id: "germanium-photodetectors" },
+          { kind: "link", label: "See the broader field", title: "Integrated optics research at Nature", detail: "Recent papers spanning integrated optics and photonic devices.", url: "https://www.nature.com/subjects/integrated-optics/nature" },
+          { kind: "discovery", label: "The big picture", title: "Roadmapping silicon photonics", detail: "How device, circuit, packaging, and fabrication constraints meet.", id: "silicon-photonics-roadmap" }
+        ]
       }
     ];
 
@@ -924,6 +1093,7 @@
     ];
     const STORAGE_KEY = "the-observatory.v1";
     const DEFAULT_COLLECTION_VERSION = 3;
+    const DISCOVERY_COLLECTION_VERSION = 2;
 
     const QUICK_DEFAULTS = [
       { id: "qa-quanta", name: "Quanta · Physics", url: "https://www.quantamagazine.org/physics/", description: "Latest physics stories and research" },
@@ -1200,6 +1370,8 @@
         currentId: null, activeSubject: "All subjects", history: [], saved: [], deck: [], deckSubject: "All subjects", deckIndex: 0,
         quickAccess: QUICK_DEFAULTS.map(item => ({ ...item })),
         references: DEFAULT_REFERENCES.map(item => ({ ...item })),
+        referenceExpandedCategories: ["Physics", "Mathematics", "Research & Databases", "Science Publications"],
+        discoveryCollectionVersion: DISCOVERY_COLLECTION_VERSION,
         theme: "dark",
         themePreferenceSet: false,
         defaultCollectionVersion: DEFAULT_COLLECTION_VERSION
@@ -1251,6 +1423,16 @@
         state.deck = Array.isArray(parsed.deck) ? parsed.deck.filter(id => articleById.has(id)) : [];
         state.deckSubject = SUBJECTS.includes(parsed.deckSubject) ? parsed.deckSubject : "All subjects";
         state.deckIndex = Number.isInteger(parsed.deckIndex) && parsed.deckIndex >= 0 ? parsed.deckIndex : 0;
+        state.discoveryCollectionVersion = Number(parsed.discoveryCollectionVersion || 1);
+        if (state.discoveryCollectionVersion < DISCOVERY_COLLECTION_VERSION) {
+          state.deck = [];
+          state.deckIndex = 0;
+          state.deckSubject = state.activeSubject;
+          state.discoveryCollectionVersion = DISCOVERY_COLLECTION_VERSION;
+        }
+        state.referenceExpandedCategories = Array.isArray(parsed.referenceExpandedCategories)
+          ? [...new Set(parsed.referenceExpandedCategories.filter(category => REFERENCE_CATEGORIES.includes(category)))]
+          : state.referenceExpandedCategories;
         const storedCollectionVersion = Number(parsed.defaultCollectionVersion || 1);
         const needsCollectionMigration = storedCollectionVersion < DEFAULT_COLLECTION_VERSION;
         const previousQuickUrls = storedCollectionVersion >= 2 ? VERSION_2_QUICK_DEFAULT_URLS : PREVIOUS_QUICK_DEFAULT_URLS;
@@ -1322,6 +1504,100 @@
       state.history = state.history.slice(-100);
       persist();
       renderDiscovery();
+      renderRecentlySeen();
+    }
+
+    function showDiscoveryById(id, subjectFilter = null) {
+      const article = articleById.get(id);
+      if (!article) return;
+      state.activeSubject = subjectFilter && SUBJECTS.includes(subjectFilter) ? subjectFilter : article.subject;
+      state.currentId = id;
+      state.history.push(id);
+      state.history = state.history.slice(-100);
+      buildDeck();
+      persist();
+      renderDiscovery();
+      renderRecentlySeen();
+      document.getElementById("discovery").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function takeDetour() {
+      const current = articleById.get(state.currentId);
+      const currentSubject = current ? current.subject : null;
+      let candidates = ARTICLES.filter(article => article.subject !== currentSubject && article.id !== state.currentId);
+      const recentlySeen = new Set(state.history.slice(-8));
+      const freshCandidates = candidates.filter(article => !recentlySeen.has(article.id));
+      if (freshCandidates.length) candidates = freshCandidates;
+      if (!candidates.length) return nextDiscovery();
+      const choice = candidates[Math.floor(Math.random() * candidates.length)];
+      showDiscoveryById(choice.id, "All subjects");
+    }
+
+    function renderRabbitHole(article) {
+      const toggle = document.getElementById("rabbit-hole-toggle");
+      const panel = document.getElementById("rabbit-hole-panel");
+      const list = document.getElementById("rabbit-hole-list");
+      const question = document.getElementById("rabbit-hole-question");
+      const paths = Array.isArray(article.rabbitHole) ? article.rabbitHole : [];
+      list.replaceChildren();
+      toggle.hidden = paths.length === 0;
+      toggle.setAttribute("aria-expanded", "false");
+      panel.hidden = true;
+      question.hidden = !article.prompt;
+      question.textContent = article.prompt ? `A question to keep: “${article.prompt}”` : "";
+
+      paths.forEach(path => {
+        const item = document.createElement("li");
+        item.className = "rabbit-hole-item";
+        const label = document.createElement("span");
+        label.className = "rabbit-hole-label";
+        label.textContent = path.label || "Go further";
+        let link;
+        if (path.kind === "discovery" && articleById.has(path.id)) {
+          link = document.createElement("button");
+          link.type = "button";
+          link.className = "rabbit-hole-link";
+          link.textContent = path.title;
+          link.addEventListener("click", () => showDiscoveryById(path.id));
+        } else {
+          link = document.createElement("a");
+          link.className = "rabbit-hole-link";
+          link.href = validWebUrl(path.url) || "#";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = path.title;
+        }
+        const detail = document.createElement("p");
+        detail.className = "rabbit-hole-detail";
+        detail.textContent = path.detail || "";
+        item.append(label, link, detail);
+        list.append(item);
+      });
+    }
+
+    function renderRecentlySeen() {
+      const section = document.getElementById("recently-seen");
+      const host = document.getElementById("recently-seen-list");
+      const count = document.getElementById("recently-seen-count");
+      const recentIds = [...new Set(state.history.slice().reverse())]
+        .filter(id => articleById.has(id))
+        .slice(0, 6);
+      section.hidden = recentIds.length === 0;
+      count.textContent = recentIds.length ? `· ${recentIds.length}` : "";
+      host.replaceChildren();
+      recentIds.forEach(id => {
+        const article = articleById.get(id);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "recently-seen-item";
+        button.addEventListener("click", () => showDiscoveryById(id));
+        const title = document.createElement("strong");
+        title.textContent = article.title;
+        const detail = document.createElement("small");
+        detail.textContent = `${article.subject} · ${article.publication}`;
+        button.append(title, detail);
+        host.append(button);
+      });
     }
 
     function setText(id, value) {
@@ -1346,6 +1622,7 @@
       const isSaved = state.saved.includes(article.id);
       saveButton.setAttribute("aria-pressed", String(isSaved));
       saveButton.textContent = isSaved ? "Saved to shelf" : "Save to shelf";
+      renderRabbitHole(article);
       renderSubjects();
     }
 
@@ -1417,7 +1694,15 @@
     }
 
     document.getElementById("another-button").addEventListener("click", nextDiscovery);
-    document.getElementById("save-button").addEventListener("click", () => {
+    document.getElementById("detour-button").addEventListener("click", takeDetour);
+    document.getElementById("rabbit-hole-toggle").addEventListener("click", () => {
+      const panel = document.getElementById("rabbit-hole-panel");
+      const open = panel.hidden;
+      panel.hidden = !open;
+      document.getElementById("rabbit-hole-toggle").setAttribute("aria-expanded", String(open));
+    });
+
+    function toggleCurrentSave() {
       const id = state.currentId;
       if (!id) return;
       if (state.saved.includes(id)) state.saved = state.saved.filter(savedId => savedId !== id);
@@ -1425,9 +1710,79 @@
       persist();
       renderShelf();
       renderDiscovery();
+    }
+    document.getElementById("save-button").addEventListener("click", toggleCurrentSave);
+
+
+
+    const backupDialog = document.getElementById("backup-dialog");
+    const backupText = document.getElementById("backup-text");
+    const backupMessage = document.getElementById("backup-message");
+
+    document.getElementById("backup-open-button").addEventListener("click", () => {
+      backupText.value = "";
+      backupMessage.textContent = "Copy a snapshot here, or paste a backup from another device.";
+      if (typeof backupDialog.showModal === "function") backupDialog.showModal();
+      else backupDialog.setAttribute("open", "");
+      backupText.focus();
+    });
+    document.getElementById("backup-close-button").addEventListener("click", () => {
+      if (typeof backupDialog.close === "function") backupDialog.close();
+      else backupDialog.removeAttribute("open");
+    });
+    backupDialog.addEventListener("click", event => {
+      if (event.target === backupDialog && typeof backupDialog.close === "function") backupDialog.close();
     });
 
+    document.getElementById("backup-copy-button").addEventListener("click", async () => {
+      const payload = {
+        format: "the-observatory-backup",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data: JSON.parse(JSON.stringify(state))
+      };
+      backupText.value = JSON.stringify(payload, null, 2);
+      backupText.focus();
+      backupText.select();
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(backupText.value);
+          backupMessage.textContent = "Copied. Keep this text somewhere safe, or paste it into Observatory on another device.";
+          return;
+        }
+      } catch (error) {
+        // Older WebViews may not expose the asynchronous clipboard API.
+      }
+      try {
+        const copied = document.execCommand("copy");
+        backupMessage.textContent = copied
+          ? "Copied. Keep this text somewhere safe, or paste it into Observatory on another device."
+          : "Backup ready. Select the text above and copy it.";
+      } catch (error) {
+        backupMessage.textContent = "Backup ready. Select the text above and copy it.";
+      }
+    });
 
+    document.getElementById("backup-import-button").addEventListener("click", () => {
+      let payload;
+      try {
+        payload = JSON.parse(backupText.value);
+      } catch (error) {
+        backupMessage.textContent = "That text is not valid JSON. Paste a complete Observatory backup.";
+        return;
+      }
+      const data = payload && payload.format === "the-observatory-backup" && payload.version === 1
+        ? payload.data : null;
+      if (!data || !Array.isArray(data.quickAccess) || !Array.isArray(data.references)) {
+        backupMessage.textContent = "This does not look like a supported Observatory backup.";
+        return;
+      }
+      const accepted = window.confirm("Restore this backup? It will replace the Observatory data currently stored on this device.");
+      if (!accepted) return;
+      writeStoredValue(JSON.stringify(data));
+      backupMessage.textContent = "Restoring your Observatory…";
+      window.location.reload();
+    });
 
     // Theme preference is stored with the rest of the local application state.
     function renderTheme() {
@@ -1572,10 +1927,18 @@
         const matchesCategory = category === "All categories" || reference.category === category;
         const haystack = `${reference.name} ${reference.url} ${reference.description} ${reference.category}`.toLowerCase();
         return matchesCategory && (!query || haystack.includes(query));
-      }).sort((a, b) => REFERENCE_CATEGORIES.indexOf(a.category) - REFERENCE_CATEGORIES.indexOf(b.category)
-        || a.name.localeCompare(b.name));
+      });
       host.replaceChildren();
-      if (!filtered.length) {
+
+      const groups = REFERENCE_CATEGORIES
+        .map(groupName => ({
+          name: groupName,
+          items: filtered.filter(reference => reference.category === groupName)
+            .sort((a, b) => a.name.localeCompare(b.name))
+        }))
+        .filter(group => group.items.length);
+
+      if (!groups.length) {
         const empty = document.createElement("p");
         empty.className = "reference-empty";
         empty.textContent = state.references.length ? "No references match this search." : "Your reference library is empty. Add a resource you return to often.";
@@ -1583,41 +1946,80 @@
         return;
       }
 
-      filtered.forEach(reference => {
-        const item = document.createElement("article");
-        item.className = "reference-item";
-        const main = document.createElement("div");
-        main.className = "reference-main";
-        const link = document.createElement("a");
-        link.className = "reference-title"; link.href = reference.url;
-        link.target = "_blank"; link.rel = "noopener noreferrer";
-        link.textContent = reference.name;
-        const description = document.createElement("p");
-        description.className = "reference-description";
-        description.textContent = reference.description;
-        const label = document.createElement("span");
-        label.className = "reference-category";
-        label.textContent = reference.category;
-        main.append(link, description, label);
+      const groupHost = document.createElement("div");
+      groupHost.className = "reference-groups";
 
-        const actions = document.createElement("div");
-        actions.className = "reference-actions";
-        const edit = document.createElement("button");
-        edit.type = "button"; edit.className = "tiny-action"; edit.textContent = "Edit";
-        edit.setAttribute("aria-label", `Edit ${reference.name}`);
-        edit.addEventListener("click", () => openReferenceForm(reference));
-        const remove = document.createElement("button");
-        remove.type = "button"; remove.className = "tiny-action danger"; remove.textContent = "Remove";
-        remove.setAttribute("aria-label", `Remove ${reference.name}`);
-        remove.addEventListener("click", () => {
-          state.references = state.references.filter(entry => entry.id !== reference.id);
-          if (editingReferenceId === reference.id) closeReferenceForm();
-          persist(); renderReferences();
+      groups.forEach(group => {
+        const details = document.createElement("details");
+        details.className = "reference-group";
+        details.open = Boolean(query) || category === group.name || state.referenceExpandedCategories.includes(group.name);
+
+        const summary = document.createElement("summary");
+        summary.className = "reference-group-summary";
+        const title = document.createElement("span");
+        title.className = "reference-group-name";
+        title.textContent = group.name;
+        const count = document.createElement("span");
+        count.className = "reference-group-count";
+        count.textContent = `${group.items.length} ${group.items.length === 1 ? "resource" : "resources"}`;
+        summary.append(title, count);
+
+        details.addEventListener("toggle", () => {
+          const expanded = new Set(state.referenceExpandedCategories);
+          if (details.open) expanded.add(group.name);
+          else expanded.delete(group.name);
+          state.referenceExpandedCategories = [...expanded];
+          persist();
         });
-        actions.append(edit, remove);
-        item.append(main, actions);
-        host.append(item);
+
+        const itemsHost = document.createElement("div");
+        itemsHost.className = "reference-group-items";
+
+        group.items.forEach(reference => {
+          const item = document.createElement("article");
+          item.className = "reference-item";
+          const main = document.createElement("div");
+          main.className = "reference-main";
+          const link = document.createElement("a");
+          link.className = "reference-title";
+          link.href = reference.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = reference.name;
+          const description = document.createElement("p");
+          description.className = "reference-description";
+          description.textContent = reference.description;
+          main.append(link, description);
+
+          const actions = document.createElement("div");
+          actions.className = "reference-actions";
+          const edit = document.createElement("button");
+          edit.type = "button";
+          edit.className = "tiny-action";
+          edit.textContent = "Edit";
+          edit.setAttribute("aria-label", `Edit ${reference.name}`);
+          edit.addEventListener("click", () => openReferenceForm(reference));
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "tiny-action danger";
+          remove.textContent = "Remove";
+          remove.setAttribute("aria-label", `Remove ${reference.name}`);
+          remove.addEventListener("click", () => {
+            state.references = state.references.filter(entry => entry.id !== reference.id);
+            if (editingReferenceId === reference.id) closeReferenceForm();
+            persist();
+            renderReferences();
+          });
+          actions.append(edit, remove);
+          item.append(main, actions);
+          itemsHost.append(item);
+        });
+
+        details.append(summary, itemsHost);
+        groupHost.append(details);
       });
+
+      host.append(groupHost);
     }
 
     function openReferenceForm(reference = null) {
@@ -1660,11 +2062,36 @@
       persist(); closeReferenceForm(); renderReferences();
     });
 
+    document.addEventListener("keydown", event => {
+      if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target;
+      const typing = target instanceof Element && target.closest("input, textarea, select, [contenteditable='true']");
+      if (typing) {
+        if (event.key === "Escape") target.blur();
+        return;
+      }
+      const key = event.key.toLowerCase();
+      if (key === "n") {
+        event.preventDefault();
+        nextDiscovery();
+      } else if (key === "d") {
+        event.preventDefault();
+        takeDetour();
+      } else if (key === "s") {
+        event.preventDefault();
+        toggleCurrentSave();
+      } else if (event.key === "/") {
+        event.preventDefault();
+        document.getElementById("reference-search").focus();
+        document.getElementById("references").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
     // Restore the last discovery on reload. If there is no valid saved discovery,
     // start with a shuffled recommendation from the full collection.
     const currentArticle = articleById.get(state.currentId);
     const currentMatchesFilter = currentArticle && (state.activeSubject === "All subjects" || currentArticle.subject === state.activeSubject);
-    const deckIsUsable = state.deckSubject === state.activeSubject && state.deckIndex <= state.deck.length;
+    const deckIsUsable = state.discoveryCollectionVersion === DISCOVERY_COLLECTION_VERSION && state.deck.length > 0 && state.deckSubject === state.activeSubject && state.deckIndex <= state.deck.length;
     if (currentMatchesFilter && deckIsUsable) {
       renderDiscovery();
     } else {
@@ -1673,6 +2100,7 @@
       nextDiscovery();
     }
     renderShelf();
+    renderRecentlySeen();
     renderTheme();
     renderQuickAccess();
     renderReferences();
